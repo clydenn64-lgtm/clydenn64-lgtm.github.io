@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petit Planet · Cozy Companion & Field Guide</title>
+
+  <!-- Google Fonts: Fredoka (cozy rounded display) & Nunito (clean readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FDF8EE',
+            parchment: '#F6EEDF',
+            clay: '#EAE0CC',
+            cocoa: '#4A3B32',
+            earth: '#7B6659',
+            sage: '#84B574',
+            moss: '#5C8D50',
+            starlight: '#F6C65B',
+            peach: '#F49D78',
+            sky: '#85C4E8',
+            berry: '#E8859A',
+            lavender: '#B89CE6'
+          },
+          boxShadow: {
+            cozy: '0 6px 0 rgba(74, 59, 50, 0.08), 0 12px 24px rgba(74, 59, 50, 0.06)',
+            pill: '0 3px 0 rgba(74, 59, 50, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDF8EE;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(133, 196, 232, 0.16) 0%, transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(246, 198, 91, 0.18) 0%, transparent 32%),
+        radial-gradient(circle at 75% 85%, rgba(132, 181, 116, 0.15) 0%, transparent 30%);
+      color: #4A3B32;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6EEDF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4C5AF;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8A58B;
+    }
+
+    .tab-btn {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .tab-btn:active {
+      transform: translateY(2px);
+    }
+
+    .cozy-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cozy-card:hover {
+      transform: translateY(-2px);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-starlight/40">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b-2 border-clay">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-starlight to-peach flex items-center justify-center shadow-pill text-2xl select-none">
+          🪐
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-cocoa">Petit Planet</h1>
+            <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-sage/25 text-moss">Companion Hub</span>
+          </div>
+          <p class="text-xs font-semibold text-earth hidden sm:block">Daily Planner · Neighbors · Starsea Map · Dough & Wiki</p>
+        </div>
+      </div>
+
+      <!-- Global Quick Search & Redeem Button -->
+      <div class="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end">
+        <div class="relative flex-1 sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-earth absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="globalSearchInput"
+            type="text"
+            placeholder="Search tasks, crops, flowers..."
+            class="w-full pl-9 pr-8 py-2 rounded-full bg-parchment border-2 border-clay text-sm font-semibold text-cocoa placeholder-earth/70 focus:outline-none focus:border-sage focus:bg-white transition-colors"
+          />
+          <button
+            id="clearSearchBtn"
+            title="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-earth hover:text-cocoa"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Redeem Codes Direct Redirect Button -->
+        <a
+          href="https://planet.hoyoverse.com/en-us/redeem"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-starlight to-amber-400 hover:from-amber-300 hover:to-starlight text-cocoa font-display font-bold text-sm shadow-pill active:translate-y-0.5 transition-all whitespace-nowrap"
+        >
+          <span>🎁</span>
+          <span>Redeem Code</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 pt-1 overflow-x-auto">
+      <div class="flex items-center gap-2 min-w-max">
+        <button data-tab="dailies" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-full font-display font-semibold text-sm bg-cocoa text-cream shadow-pill">
+          <span>📋</span> Daily Checklist
+        </button>
+        <button data-tab="crops" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-full font-display font-semibold text-sm bg-white text-cocoa border-2 border-clay hover:border-cocoa/40">
+          <span>🌱</span> Crop Mutations
+        </button>
+        <button data-tab="flowers" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-full font-display font-semibold text-sm bg-white text-cocoa border-2 border-clay hover:border-cocoa/40">
+          <span>🌸</span> Flowers & Hair Dye
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-cocoa text-cream font-semibold text-sm shadow-xl transition-all">
+      <span id="toastIcon">✨</span>
+      <span id="toastMessage">Saved!</span>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: DAILY CHECKLIST & RESOURCE CAPS     -->
+    <!-- ========================================== -->
+    <section id="tab-dailies" class="tab-section space-y-6">
+      
+      <!-- Daily Progress & PH Time Reset Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-clay shadow-cozy">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-starlight/30 text-amber-900 font-display font-semibold text-xs">✨ Today's Routine</span>
+              <span class="px-3 py-1 rounded-full bg-sky/25 text-sky-950 font-extrabold text-xs flex items-center gap-1.5" title="Checklist resets automatically every day at 6:00 AM Philippine Time (UTC+8)">
+                <span>🕕</span> Auto-resets 6:00 AM PHT · <span id="phResetCountdown" class="font-mono">--:--:--</span>
+              </span>
+            </div>
+            <h2 class="font-display text-2xl font-bold text-cocoa pt-1">Daily Planet Checklist</h2>
+            <p class="text-sm font-semibold text-earth">Track your daily tasks, resource caps, neighbor chats, and bazaar runs.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Progress Pill -->
+            <div class="bg-parchment px-4 py-2.5 rounded-2xl border-2 border-clay min-w-[175px]">
+              <div class="flex items-center justify-between text-xs font-extrabold text-earth mb-1">
+                <span>Completion</span>
+                <span id="dailyProgressText" class="text-moss">0 / 0 (0%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-clay rounded-full overflow-hidden">
+                <div id="dailyProgressBar" class="h-full bg-gradient-to-r from-sage to-moss rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Add Custom Task Button -->
+            <button
+              id="openAddTaskModalBtn"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-sage hover:bg-moss text-white font-display font-semibold text-sm shadow-pill transition-colors"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Task
+            </button>
+
+            <!-- Reset Day Button -->
+            <button
+              id="resetDayBtn"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-parchment hover:bg-clay text-cocoa font-display font-semibold text-sm border-2 border-clay transition-colors"
+              title="Reset all checkboxes and counters now"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Day
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Checklist Categories Grid -->
+      <div id="dailyCategoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: CROP MUTATION LAYOUTS               -->
+    <!-- ========================================== -->
+    <section id="tab-crops" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-clay shadow-cozy">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage/25 text-moss font-display font-semibold text-xs mb-1">
+          <span>🌾</span> Farming Guide
+        </div>
+        <h2 class="font-display text-2xl font-bold text-cocoa">Crop Mutation Planting Layouts</h2>
+        <p class="text-sm font-semibold text-earth mt-0.5">Arrange your 3×3 farm plots in these exact patterns to trigger Plump, Strange, and Dreamcrown mutations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- Layout 1: Plump Crops -->
+        <div class="cozy-card bg-white rounded-3xl p-5 border-2 border-clay shadow-cozy flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-display font-semibold text-xs">1 · Group Planting</span>
+              <span class="text-xs font-extrabold text-earth">3×3 Grid</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-cocoa">Plump Crops Layout</h3>
+            <p class="text-xs font-semibold text-earth mt-1">Grow the <strong>same crop</strong> adjacent to each other so every tile touches the same type.</p>
+          </div>
+
+          <div class="bg-parchment p-3.5 rounded-2xl border-2 border-clay">
+            <div class="grid grid-cols-3 gap-2">
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-300 ring-2 ring-rose-300/60 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-3.5 py-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-900">
+            💡 Fill the entire plot with the exact same seed type.
+          </div>
+        </div>
+
+        <!-- Layout 2: Strange Crops -->
+        <div class="cozy-card bg-white rounded-3xl p-5 border-2 border-clay shadow-cozy flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-display font-semibold text-xs">2 · Interplanting</span>
+              <span class="text-xs font-extrabold text-earth">Checkerboard</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-cocoa">Strange Crops Layout</h3>
+            <p class="text-xs font-semibold text-earth mt-1">Alternate <strong>different crops</strong> in a checkerboard so no two identical crops touch orthogonally.</p>
+          </div>
+
+          <div class="bg-parchment p-3.5 rounded-2xl border-2 border-clay">
+            <div class="grid grid-cols-3 gap-2">
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🌽</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Corn</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🌽</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Corn</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-300 ring-2 ring-amber-300/70 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🌽</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Corn</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🌽</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Corn</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl sm:text-3xl">🍅</span>
+                <span class="text-[11px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-950">
+            💡 Plant two different crop species in alternating tiles.
+          </div>
+        </div>
+
+        <!-- Layout 3: Dreamcrown Crops -->
+        <div class="cozy-card bg-white rounded-3xl p-5 border-2 border-clay shadow-cozy flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-900 font-display font-semibold text-xs">3 · Hybrid Pairing</span>
+              <span class="text-xs font-extrabold text-earth">Rare Tier</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-cocoa">Dreamcrown Crops Layout</h3>
+            <p class="text-xs font-semibold text-earth mt-1">Pair a <strong>Plump</strong> and <strong>Strange</strong> mutation of the same crop directly next to each other.</p>
+          </div>
+
+          <div class="bg-parchment p-3.5 rounded-2xl border-2 border-clay">
+            <div class="grid grid-cols-3 gap-2">
+              <div class="aspect-square rounded-2xl bg-white border-2 border-clay flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅</span>
+                <span class="text-[10px] font-extrabold text-earth mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-orange-100 border-2 border-orange-400 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅✨</span>
+                <span class="text-[10px] font-extrabold text-orange-950 text-center leading-tight mt-0.5">Plump Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-clay flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅</span>
+                <span class="text-[10px] font-extrabold text-earth mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-clay flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅</span>
+                <span class="text-[10px] font-extrabold text-earth mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-fuchsia-100 border-2 border-fuchsia-400 ring-2 ring-purple-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🔮</span>
+                <span class="text-[10px] font-extrabold text-fuchsia-950 text-center leading-tight mt-0.5">Strange Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-clay flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅</span>
+                <span class="text-[10px] font-extrabold text-earth mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-clay flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅</span>
+                <span class="text-[10px] font-extrabold text-earth mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-orange-100 border-2 border-orange-400 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅✨</span>
+                <span class="text-[10px] font-extrabold text-orange-950 text-center leading-tight mt-0.5">Plump Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-clay flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅</span>
+                <span class="text-[10px] font-extrabold text-earth mt-1">Tomato</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-3.5 py-2.5 rounded-2xl bg-purple-50 border border-purple-200 text-xs font-bold text-purple-950">
+            💡 Place Plump + Strange mutations of the same species adjacent!
+          </div>
+        </div>
+
+        <!-- Layout 4: Plump & Strange Mix Rows -->
+        <div class="cozy-card bg-white rounded-3xl p-5 border-2 border-clay shadow-cozy flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-900 font-display font-semibold text-xs">4 · Mix Rows</span>
+              <span class="text-xs font-extrabold text-earth">Row Layout</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-cocoa">Mix Rows Layout</h3>
+            <p class="text-xs font-semibold text-earth mt-1">Plant <strong>different crops in alternating rows</strong> for both Plump and Strange crops.</p>
+          </div>
+
+          <div class="bg-parchment p-3.5 rounded-2xl border-2 border-clay">
+            <div class="grid grid-cols-3 gap-2">
+              <!-- Row 1: Tomato -->
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅</span>
+                <span class="text-[10px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅</span>
+                <span class="text-[10px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-white border-2 border-rose-200 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🍅</span>
+                <span class="text-[10px] font-extrabold text-cocoa mt-1">Tomato</span>
+              </div>
+              <!-- Row 2: Corn -->
+              <div class="aspect-square rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🌽</span>
+                <span class="text-[10px] font-extrabold text-cocoa mt-1">Corn</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🌽</span>
+                <span class="text-[10px] font-extrabold text-cocoa mt-1">Corn</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🌽</span>
+                <span class="text-[10px] font-extrabold text-cocoa mt-1">Corn</span>
+              </div>
+              <!-- Row 3: Pepper -->
+              <div class="aspect-square rounded-2xl bg-red-50 border-2 border-red-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🌶️</span>
+                <span class="text-[10px] font-extrabold text-cocoa mt-1">Pepper</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-red-50 border-2 border-red-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🌶️</span>
+                <span class="text-[10px] font-extrabold text-cocoa mt-1">Pepper</span>
+              </div>
+              <div class="aspect-square rounded-2xl bg-red-50 border-2 border-red-300 flex flex-col items-center justify-center p-1 shadow-sm">
+                <span class="text-2xl">🌶️</span>
+                <span class="text-[10px] font-extrabold text-cocoa mt-1">Pepper</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-3.5 py-2.5 rounded-2xl bg-teal-50 border border-teal-200 text-xs font-bold text-teal-950">
+            💡 Plant different crops in alternating rows (e.g. Tomato · Corn · Pepper).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: FLOWER BREEDING & HAIR DYE LAB      -->
+    <!-- ========================================== -->
+    <section id="tab-flowers" class="tab-section hidden space-y-6">
+      
+      <!-- Flower Spacing Layout & Hair Dye Mixer Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Flower Tile Spacing Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-clay shadow-cozy flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100 text-pink-900 font-display font-semibold text-xs">
+              <span>🪴</span> Tile Spacing Rule
+            </div>
+            <h2 class="font-display text-xl font-bold text-cocoa">Flower Breeding Layout</h2>
+            <p class="text-xs sm:text-sm font-semibold text-earth leading-relaxed">
+              Always leave an <strong>Empty Tile</strong> between pairs and an <strong>Empty Row</strong> between rows so new hybrid seedlings have open soil to sprout without cross-contaminating pairs!
+            </p>
+          </div>
+
+          <div class="bg-parchment p-3.5 rounded-2xl border-2 border-clay space-y-2">
+            <div class="grid grid-cols-5 gap-1.5 text-center">
+              <div class="rounded-xl bg-purple-100 border-2 border-purple-300 p-2 flex flex-col items-center justify-center">
+                <span class="text-lg">🪻</span>
+                <span class="text-[9px] font-extrabold text-purple-950 leading-tight mt-0.5">Purple Protea</span>
+              </div>
+              <div class="rounded-xl bg-emerald-50 border-2 border-emerald-300 p-2 flex flex-col items-center justify-center">
+                <span class="text-lg">🤍</span>
+                <span class="text-[9px] font-extrabold text-emerald-950 leading-tight mt-0.5">White Protea</span>
+              </div>
+              <div class="rounded-xl bg-white/70 border-2 border-dashed border-earth/40 p-2 flex items-center justify-center">
+                <span class="text-[9px] font-extrabold text-earth">Empty Tile</span>
+              </div>
+              <div class="rounded-xl bg-purple-100 border-2 border-purple-300 p-2 flex flex-col items-center justify-center">
+                <span class="text-lg">🪻</span>
+                <span class="text-[9px] font-extrabold text-purple-950 leading-tight mt-0.5">Purple Protea</span>
+              </div>
+              <div class="rounded-xl bg-emerald-50 border-2 border-emerald-300 p-2 flex flex-col items-center justify-center">
+                <span class="text-lg">🤍</span>
+                <span class="text-[9px] font-extrabold text-emerald-950 leading-tight mt-0.5">White Protea</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-white/70 border-2 border-dashed border-earth/40 py-1.5 text-center text-[10px] font-extrabold text-earth tracking-wide">
+              — Empty Row (Seedling Spawn Space) —
+            </div>
+
+            <div class="grid grid-cols-5 gap-1.5 text-center">
+              <div class="rounded-xl bg-purple-100 border-2 border-purple-300 p-2 flex flex-col items-center justify-center">
+                <span class="text-lg">🪻</span>
+                <span class="text-[9px] font-extrabold text-purple-950 leading-tight mt-0.5">Purple Protea</span>
+              </div>
+              <div class="rounded-xl bg-emerald-50 border-2 border-emerald-300 p-2 flex flex-col items-center justify-center">
+                <span class="text-lg">🤍</span>
+                <span class="text-[9px] font-extrabold text-emerald-950 leading-tight mt-0.5">White Protea</span>
+              </div>
+              <div class="rounded-xl bg-white/70 border-2 border-dashed border-earth/40 p-2 flex items-center justify-center">
+                <span class="text-[9px] font-extrabold text-earth">Empty Tile</span>
+              </div>
+              <div class="rounded-xl bg-purple-100 border-2 border-purple-300 p-2 flex flex-col items-center justify-center">
+                <span class="text-lg">🪻</span>
+                <span class="text-[9px] font-extrabold text-purple-950 leading-tight mt-0.5">Purple Protea</span>
+              </div>
+              <div class="rounded-xl bg-emerald-50 border-2 border-emerald-300 p-2 flex flex-col items-center justify-center">
+                <span class="text-lg">🤍</span>
+                <span class="text-[9px] font-extrabold text-emerald-950 leading-tight mt-0.5">White Protea</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Flower Hair Dye Mixer (Spellbound Salon) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-clay shadow-cozy flex flex-col justify-between space-y-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavender/30 text-purple-950 font-display font-semibold text-xs">
+              <span>💇‍♀️</span> Spellbound Salon Dye Mixer
+            </div>
+            <h2 class="font-display text-xl font-bold text-cocoa">Flower Hair Dye Simulator</h2>
+            <p class="text-xs sm:text-sm font-semibold text-earth">
+              Pick two flower colors (<strong>30 + 30 harvested flowers</strong>) to preview the permanent hair dye shade unlocked at Nimue's Spellbound Salon!
+            </p>
+          </div>
+
+          <div class="bg-parchment p-4 rounded-2xl border-2 border-clay space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-extrabold text-earth uppercase mb-1">Flower Color 1 (×30)</label>
+                <select id="dyeFlowerA" onchange="updateHairDyeResult()" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-clay text-xs font-extrabold text-cocoa focus:outline-none focus:border-lavender">
+                  <option value="White">🤍 White</option>
+                  <option value="Yellow">💛 Yellow</option>
+                  <option value="Orange">🧡 Orange</option>
+                  <option value="Red">❤️ Red</option>
+                  <option value="Pink">🩷 Pink / Blush</option>
+                  <option value="Teal">🩵 Teal / Sky Blue</option>
+                  <option value="Blue">💙 Blue</option>
+                  <option value="Purple">💜 Purple / Mauve</option>
+                  <option value="Green">💚 Green / Lime</option>
+                  <option value="Black">🖤 Black Velvet</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-extrabold text-earth uppercase mb-1">Flower Color 2 (×30)</label>
+                <select id="dyeFlowerB" onchange="updateHairDyeResult()" class="w-full px-3 py-2 rounded-xl bg-white border-2 border-clay text-xs font-extrabold text-cocoa focus:outline-none focus:border-lavender">
+                  <option value="Pink">🩷 Pink / Blush</option>
+                  <option value="White">🤍 White</option>
+                  <option value="Yellow">💛 Yellow</option>
+                  <option value="Orange">🧡 Orange</option>
+                  <option value="Red">❤️ Red</option>
+                  <option value="Teal">🩵 Teal / Sky Blue</option>
+                  <option value="Blue">💙 Blue</option>
+                  <option value="Purple">💜 Purple / Mauve</option>
+                  <option value="Green">💚 Green / Lime</option>
+                  <option value="Black">🖤 Black Velvet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5 bg-white p-3 rounded-2xl border-2 border-clay">
+              <div id="dyeSwatchPreview" class="w-12 h-12 rounded-2xl border-2 border-cocoa/20 shadow-inner shrink-0" style="background: linear-gradient(135deg, #FCE7F3, #F9A8D4);"></div>
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-earth block">Unlocked Salon Dye</span>
+                <p id="dyeResultName" class="font-display text-lg font-bold text-cocoa">Sakura Pastel Pink</p>
+                <p id="dyeResultHint" class="text-xs font-bold text-earth">Mixes soft white base with rose petals (60 flowers total).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Species Filter Pills -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-clay shadow-cozy space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-lg font-bold text-cocoa">🌸 All 14 Flower Breeding Charts</h3>
+          <span class="text-xs font-bold text-earth">Click a flower species to filter</span>
+        </div>
+        <div id="flowerFilterPills" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Flower Breeding Trees Grid -->
+      <div id="flowersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add Custom Daily Task Modal -->
+  <div id="addTaskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/45 backdrop-blur-xs p-4">
+    <div class="bg-cream rounded-3xl border-2 border-clay shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold text-cocoa">✨ Add Custom Daily Task</h3>
+        <button id="closeAddTaskModalBtn" class="p-1.5 rounded-full hover:bg-clay text-earth">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold text-earth uppercase mb-1">Task Name</label>
+          <input id="newTaskName" type="text" placeholder="e.g., Water hybrid flowers" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-clay text-sm font-semibold text-cocoa focus:outline-none focus:border-sage" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-earth uppercase mb-1">Category</label>
+          <select id="newTaskCategory" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-clay text-sm font-semibold text-cocoa focus:outline-none focus:border-sage">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between bg-parchment px-4 py-3 rounded-2xl border-2 border-clay">
+          <div>
+            <p class="text-sm font-extrabold text-cocoa">Include Daily Counter?</p>
+            <p class="text-xs font-semibold text-earth">Track progress up to a daily cap (e.g. 25)</p>
+          </div>
+          <input id="newTaskHasCounter" type="checkbox" class="w-5 h-5 accent-sage rounded cursor-pointer" />
+        </div>
+
+        <div id="newTaskCapWrapper" class="hidden">
+          <label class="block text-xs font-extrabold text-earth uppercase mb-1">Daily Target Cap</label>
+          <input id="newTaskCap" type="number" value="25" min="1" max="999" class="w-full px-3.5 py-2 rounded-2xl bg-white border-2 border-clay text-sm font-bold text-cocoa focus:outline-none focus:border-sage" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelAddTaskBtn" class="px-4 py-2 rounded-2xl bg-parchment hover:bg-clay text-cocoa font-display font-semibold text-sm">Cancel</button>
+        <button id="saveNewTaskBtn" class="px-5 py-2 rounded-2xl bg-sage hover:bg-moss text-white font-display font-semibold text-sm shadow-pill">Add to Checklist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- DATA & INTERACTIVE APPLICATION LOGIC       -->
+  <!-- ========================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DEFAULT DAILY CHECKLIST DATA
+    // ---------------------------------------------------------
+    const DEFAULT_DAILY_CATEGORIES = [
+      {
+        id: 'cat-quests',
+        title: 'Daily Quests & Wishes',
+        icon: '🌠',
+        accent: 'bg-starlight/30 text-amber-950',
+        tasks: [
+          { id: 't-memo', label: 'Do Memo Tasks or Neighbor Requests', done: false },
+          { id: 't-stardash', label: 'Stardash', done: false }
+        ]
+      },
+      {
+        id: 'cat-gather',
+        title: 'Gather Materials & Resources',
+        icon: '🧺',
+        accent: 'bg-sage/25 text-moss',
+        tasks: [
+          { id: 't-trees', label: 'Chop Trees', done: false },
+          { id: 't-weeds', label: 'Pickup Weeds', done: false },
+          { id: 't-crops', label: 'Harvest Crops', done: false },
+          { id: 't-flowers', label: 'Harvest Flowers', done: false },
+          { id: 't-cook', label: 'Cooking food for strength', done: false },
+          { id: 't-fish', label: 'Fishing', done: false, hasCounter: true, count: 0, cap: 25 },
+          { id: 't-critters', label: 'Catching Critters', done: false, hasCounter: true, count: 0, cap: 25 },
+          { id: 't-shells', label: 'Picking up seashells', done: false, hasCounter: true, count: 0, cap: 25 },
+          { id: 't-insects', label: 'Catching Insects', done: false, hasCounter: true, count: 0, cap: 25 }
+        ]
+      },
+      {
+        id: 'cat-neighbors',
+        title: 'Chat with Neighbors',
+        icon: '💬',
+        accent: 'bg-berry/25 text-rose-950',
+        tasks: [
+          { id: 't-gifts', label: 'Give gifts', done: false },
+          { id: 't-talk', label: 'Invite to talk', done: false },
+          { id: 't-eat', label: 'Invite to eat', done: false }
+        ]
+      },
+      {
+        id: 'cat-voyage',
+        title: 'Starsea & Planet Hopping',
+        icon: '🚀',
+        accent: 'bg-sky/30 text-sky-950',
+        tasks: [
+          { id: 't-voyage', label: 'Go on a Starsea Voyage', done: false },
+          { id: 't-stargaze', label: 'Stargaze / Visit other planets for seeds & shops (Visit your Glenn shop)', done: false }
+        ]
+      },
+      {
+        id: 'cat-decorate',
+        title: 'Decorate Planet / Home',
+        icon: '🏡',
+        accent: 'bg-peach/30 text-orange-950',
+        tasks: [
+          { id: 't-tile-flowers', label: 'Manage Flower Tiles / Farm', done: false },
+          { id: 't-tile-crops', label: 'Manage Crops Tiles / Farm', done: false },
+          { id: 't-tile-trees', label: 'Manage Tree Farms', done: false }
+        ]
+      },
+      {
+        id: 'cat-bazaar',
+        title: 'Bazaar & Star Notes',
+        icon: '🎪',
+        accent: 'bg-lavender/30 text-purple-950',
+        tasks: [
+          { id: 't-greenmarket', label: 'Sell Crops on Greenmarket', done: false },
+          { id: 't-bazaar-tasks', label: 'Do bazaar guide / tasks', done: false },
+          { id: 't-aleo', label: 'Aleo Activity', done: false },
+          { id: 't-wheel', label: 'Spin the wheel', done: false },
+          { id: 't-starnotes', label: 'Read and Write Star Notes', done: false }
+        ]
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. ACTIVE REDEMPTION CODES DATA
+    // ---------------------------------------------------------
+    const CODES_DATA = [
+      { code: 'EB6BZW2FK4YV', rewards: '2,000 Dough + 200 Luca + 5 Fertilizers + Apple Tree Seed', expires: 'Active', tag: 'Launch Gift' },
+      { code: 'CUPTPL1204', rewards: '2,000 Dough + 150 Luca + Stamina Snack', expires: 'Active', tag: 'Creator Code' },
+      { code: 'PTPL1204COZY', rewards: '1,500 Dough + Cozy Lamp Blueprint + 3 Fertilizers', expires: 'Active', tag: 'Cozy Gift' },
+      { code: 'PTPL1204SMURFS', rewards: '2,000 Dough + 100 Luca + Rare Seed Bag', expires: 'Active', tag: 'Creator Code' },
+      { code: 'PTPL1204DORO', rewards: '1,500 Dough + 100 Luca + Fish Bait ×5', expires: 'Active', tag: 'Creator Code' },
+      { code: 'PTPL1204ASHLEY', rewards: '1,500 Dough + 100 Luca + Flower Fertilizer ×3', expires: 'Active', tag: 'Creator Code' },
+      { code: 'PTPL1204ZOE', rewards: '1,500 Dough + 100 Luca + Fruit Pie ×2', expires: 'Active', tag: 'Creator Code' }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. ALL 17 NEIGHBORS & TOWN NPCS DATA
+    // ---------------------------------------------------------
+    const NEIGHBORS_DATA = [
+      {
+        name: 'Yunguo',
+        nickname: 'Blushberry',
+        birthday: 'Sep 19',
+        birthSort: 919,
+        region: 'Hexia',
+        homePlanet: 'Wanderleaf Planette',
+        emoji: '🦊',
+        headerBg: 'from-lime-400 to-emerald-500',
+        borderCol: 'border-lime-400',
+        favorites: [
+          { name: "Granny's Veggie Fried Rice", icon: '🍲' },
+          { name: 'Bamboo Apple Slushie', icon: '🥤' },
+          { name: 'Apple', icon: '🍎' },
+          { name: 'Bamboo Log', icon: '🎋' }
+        ],
+        likes: ['Bamboo items', 'Farm decor', 'Green', 'Red', 'Fertilizer'],
+        dislikes: ['Black', 'Plastic']
+      },
+      {
+        name: 'Isaki',
+        nickname: 'Kokoro',
+        birthday: 'Jul 22',
+        birthSort: 722,
+        region: 'Hexia',
+        homePlanet: 'Mountainlush Planette',
+        emoji: '🐕',
+        headerBg: 'from-amber-400 to-yellow-500',
+        borderCol: 'border-amber-400',
+        favorites: [
+          { name: 'Kabuto Beetle', icon: '🪲' },
+          { name: 'Rustic Dog House', icon: '🏠' },
+          { name: 'Golden Daikabutomaru Statue', icon: '🏆' },
+          { name: 'Kabuto Rice Bun', icon: '🍙' }
+        ],
+        likes: ['Beetles', 'Yellow', 'Street decor', 'Wood', 'Sporty clothes'],
+        dislikes: ['Fish', 'Classic clothes']
+      },
+      {
+        name: 'Manna',
+        nickname: 'Mannie',
+        birthday: 'Feb 22',
+        birthSort: 222,
+        region: 'Hexia',
+        homePlanet: "Manna's Planet",
+        emoji: '🐼',
+        headerBg: 'from-pink-400 to-rose-400',
+        borderCol: 'border-pink-400',
+        favorites: [
+          { name: 'Peach Grove Master Wooden Dummy', icon: '🪵' },
+          { name: 'Peach Grove Master Plum Blossom Poles', icon: '🎋' },
+          { name: 'Professional Projector', icon: '📽️' }
+        ],
+        likes: ['Black', 'White', 'Fruit dishes', 'Slippers'],
+        dislikes: ['Cream Recycling Bin', 'Peppers']
+      },
+      {
+        name: 'Dorjelang',
+        nickname: 'Lang',
+        birthday: 'May 2',
+        birthSort: 502,
+        region: 'Hexia',
+        homePlanet: 'Crimsoncloud Planette',
+        emoji: '🦬',
+        headerBg: 'from-orange-300 to-amber-400',
+        borderCol: 'border-orange-300',
+        favorites: [
+          { name: 'Caterpillar Fungus Herbal Remedy', icon: '🍜' },
+          { name: "Cloudherder's Hatmaking Chest", icon: '🧳' }
+        ],
+        likes: ['Red', 'Orange', 'Romantic clothes', 'Natural fiber', 'Grilled dishes', 'Headwear', 'Seafood dishes'],
+        dislikes: ['Beetles', 'Metal']
+      },
+      {
+        name: 'Harpeno',
+        nickname: 'Harps',
+        birthday: 'Dec 7',
+        birthSort: 1207,
+        region: 'Taffeh',
+        homePlanet: "Harpeno's Planet",
+        emoji: '🐺',
+        headerBg: 'from-sky-400 to-blue-500',
+        borderCol: 'border-sky-400',
+        favorites: [
+          { name: 'Harborlight Signal Mood Light', icon: '🚦' },
+          { name: 'Carapulcra Stew', icon: '🥘' },
+          { name: 'Harborlight Charging Bookcase', icon: '⛽' },
+          { name: 'EV Charging Station', icon: '🔌' }
+        ],
+        likes: ['Shoes', 'Wood', 'Glasses', 'Multicolor'],
+        dislikes: ['Laptop', 'Glass']
+      },
+      {
+        name: 'Msafiri',
+        nickname: 'Radar Ears',
+        birthday: 'Aug 8',
+        birthSort: 808,
+        region: 'Taffeh',
+        homePlanet: "Msafiri's Planet",
+        emoji: '🐱',
+        headerBg: 'from-yellow-500 to-amber-600',
+        borderCol: 'border-yellow-500',
+        favorites: [
+          { name: "Grainharvester's Haystacks", icon: '🌾' },
+          { name: 'Yellowbloom Potted Cactus', icon: '🌵' },
+          { name: 'Handmade Tabby Cat Plushie', icon: '🧸' },
+          { name: 'Sunny Orange Sneakers', icon: '👟' },
+          { name: 'Golden Savanna Tumbleweed', icon: '🍂' }
+        ],
+        likes: ['Brown', 'Grilled dishes', 'Natural fiber'],
+        dislikes: ['Field & Orchard Salad', 'Bathtubs', 'Drinks']
+      },
+      {
+        name: 'Tika',
+        nickname: 'Fluffball',
+        birthday: 'Aug 16',
+        birthSort: 816,
+        region: 'Taffeh',
+        homePlanet: "Tika's Planet",
+        emoji: '🐑',
+        headerBg: 'from-teal-300 to-emerald-400',
+        borderCol: 'border-teal-400',
+        favorites: [
+          { name: 'Avocado', icon: '🥑' },
+          { name: 'Chic Black Cat-Eye Sunglasses', icon: '🕶️' },
+          { name: 'Fruit Fiesta Donut', icon: '🍩' },
+          { name: 'Avocuddle Experimental Planter Box', icon: '🪴' }
+        ],
+        likes: ['Yarn', 'Wood', 'Green', 'Tree fruit', 'Farm decor', 'Fruit dishes'],
+        dislikes: ['Wildgrass', 'Study supplies']
+      },
+      {
+        name: 'Nerina',
+        nickname: 'Tidecaller',
+        birthday: 'Jun 8',
+        birthSort: 608,
+        region: 'Norvan',
+        homePlanet: 'Starsea Shores',
+        emoji: '🧜‍♀️',
+        headerBg: 'from-cyan-400 to-blue-500',
+        borderCol: 'border-cyan-400',
+        favorites: [
+          { name: 'Tidal Wave Yogurt', icon: '🍨' },
+          { name: 'Seaside Serenade Music Stand', icon: '🎼' },
+          { name: 'Blissful Floral & Fruit Tea', icon: '🫖' },
+          { name: 'Legato Concert Jacket', icon: '🧥' }
+        ],
+        likes: ['Music items', 'Blue', 'White', 'Flowers', 'Desserts', 'Sweet dishes'],
+        dislikes: ['Fish dishes', 'Seafood dishes', 'Broken Seashells']
+      },
+      {
+        name: 'Frostia',
+        nickname: 'Starweaver',
+        birthday: 'Nov 14',
+        birthSort: 1114,
+        region: 'Norvan',
+        homePlanet: 'Starry Observatory',
+        emoji: '🦉',
+        headerBg: 'from-indigo-400 to-purple-500',
+        borderCol: 'border-indigo-400',
+        favorites: [
+          { name: 'Realm of Stars Ballgown', icon: '👗' },
+          { name: 'Glistening Fruit Pie', icon: '🥧' },
+          { name: 'Quill Pen & Astrology Book', icon: '📜' }
+        ],
+        likes: ['Butterflies', 'Bookshelves', 'Desks', 'Purple', 'Starry decor'],
+        dislikes: ['Wildgrass', 'Plastic']
+      },
+      {
+        name: 'Medowlyn',
+        nickname: 'Floofie',
+        birthday: 'Jul 5',
+        birthSort: 705,
+        region: 'Norvan',
+        homePlanet: 'Cherry Blossom Planette',
+        emoji: '🧸',
+        headerBg: 'from-sky-300 to-indigo-400',
+        borderCol: 'border-sky-300',
+        favorites: [
+          { name: 'Sleepymoon Nightgown', icon: '👚' },
+          { name: 'Cloudlet Cookies', icon: '🍪' },
+          { name: 'Fluffy Clouds Plushie', icon: '☁️' },
+          { name: 'Wildgrass', icon: '🌿' }
+        ],
+        likes: ['Plushies', 'Blue', 'White', 'Dresses', 'Flowers', 'Tomato dishes'],
+        dislikes: ['Metal', 'Shore-dwellers', 'Seafood dishes']
+      },
+      {
+        name: 'Rebella',
+        nickname: 'Rebel-Pebble',
+        birthday: 'Feb 9',
+        birthSort: 209,
+        region: 'Norvan',
+        homePlanet: 'Luminite Planette',
+        emoji: '💎',
+        headerBg: 'from-rose-400 to-red-500',
+        borderCol: 'border-rose-400',
+        favorites: [
+          { name: 'Goldflux Ore', icon: '🪨' },
+          { name: 'BBQ Meatshrooms', icon: '🍢' }
+        ],
+        likes: ['Gems & Ores', 'Stone', 'Green', 'Teal', 'Meat dishes'],
+        dislikes: ['Vegetables', 'Plastic', 'Classic clothes']
+      },
+      {
+        name: 'Heyu',
+        nickname: 'He',
+        birthday: 'Feb 15',
+        birthSort: 215,
+        region: 'Hexia',
+        homePlanet: "Heyu's Planet",
+        emoji: '🍵',
+        headerBg: 'from-emerald-500 to-teal-600',
+        borderCol: 'border-emerald-500',
+        favorites: [
+          { name: 'Crane of Longevity Calligraphy Set', icon: '🖌️' },
+          { name: 'Di San Xian', icon: '🥘' },
+          { name: 'Leisurely Pause Tea Stove', icon: '🫖' }
+        ],
+        likes: ['Tea sets', 'Natural wood', 'Green', 'Veggie dishes'],
+        dislikes: ['Meat dishes', 'Refrigerators']
+      },
+      {
+        name: 'Glenn',
+        nickname: 'Shopkeeper',
+        birthday: 'May 1',
+        birthSort: 501,
+        region: 'Town NPC',
+        homePlanet: "Glenn's Goods (Never moves in)",
+        emoji: '🐿️',
+        headerBg: 'from-amber-500 to-orange-600',
+        borderCol: 'border-amber-500',
+        isNpc: true,
+        npcRole: 'Runs Glenn’s Goods general store—buy seeds/supplies and sell your crops, critters & dishes for Dough.',
+        favorites: [],
+        likes: [],
+        dislikes: []
+      },
+      {
+        name: 'Mors',
+        nickname: 'Curator',
+        birthday: 'Dec 8',
+        birthSort: 1208,
+        region: 'Town NPC',
+        homePlanet: 'Omni-Gallery (Never moves in)',
+        emoji: '🐢',
+        headerBg: 'from-teal-500 to-cyan-600',
+        borderCol: 'border-teal-500',
+        isNpc: true,
+        npcRole: 'Curates the Omni-Gallery Aquarium & Insectarium. Always donate your first catch of each species to Mors!',
+        favorites: [],
+        likes: [],
+        dislikes: []
+      },
+      {
+        name: 'Mobai',
+        nickname: 'Planner',
+        birthday: 'Feb 19',
+        birthSort: 219,
+        region: 'Town NPC',
+        homePlanet: 'Planet Services (Never moves in)',
+        emoji: '🐨',
+        headerBg: 'from-stone-500 to-stone-600',
+        borderCol: 'border-stone-400',
+        isNpc: true,
+        npcRole: 'Hands you each new neighbor’s Building Kit and manages Planet development milestones.',
+        favorites: [],
+        likes: [],
+        dislikes: []
+      },
+      {
+        name: 'Elsasani',
+        nickname: 'Bazaar Host',
+        birthday: 'Feb 14',
+        birthSort: 214,
+        region: 'Town NPC',
+        homePlanet: 'Starsea Bazaar (Never moves in)',
+        emoji: '🦢',
+        headerBg: 'from-pink-500 to-purple-500',
+        borderCol: 'border-pink-400',
+        isNpc: true,
+        npcRole: 'Hosts seasonal events and Starsea Bazaar festivities.',
+        favorites: [],
+        likes: [],
+        dislikes: []
+      },
+      {
+        name: 'Trixie',
+        nickname: 'Trickster',
+        birthday: 'Apr 1',
+        birthSort: 401,
+        region: 'Town NPC',
+        homePlanet: 'Special Visitor (Never moves in)',
+        emoji: '🦊',
+        headerBg: 'from-violet-500 to-fuchsia-600',
+        borderCol: 'border-violet-400',
+        isNpc: true,
+        npcRole: 'Appears during special events and April Fools celebrations.',
+        favorites: [],
+        likes: [],
+        dislikes: []
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 4. STARSEA MAP ZONES & ALL 36 ISLETS DATA
+    // ---------------------------------------------------------
+    const STARSEA_ZONES_DATA = [
+      {
+        id: 'hexia-h83',
+        code: 'H83',
+        name: 'Hexia Zone H83',
+        badgeColor: 'bg-emerald-600 text-white',
+        borderColor: 'border-emerald-400',
+        description: 'Lush bamboo groves, mountain streams, and autumn-breeze shores.',
+        encounters: [
+          { neighbor: 'Manna', emoji: '🐼', islet: 'Improv Reel Islet', note: 'First Encounter' },
+          { neighbor: 'Isaki', emoji: '🐕', islet: 'Insect Chorus Islet', note: 'First Encounter (if home is not Hexia)' },
+          { neighbor: 'Dorjelang', emoji: '🦬', islet: 'Duskshore Islet', note: 'First Encounter' }
+        ],
+        islets: [
+          { name: 'Ashen Ore Islet', tag: 'Mining & Ores', icon: '🪨' },
+          { name: 'Night Bamboo Islet', tag: 'Bamboo & Wood', icon: '🎋' },
+          { name: 'Garlic Garden Islet', tag: 'Wild Crops', icon: '🧄' },
+          { name: 'Nightcamp Islet', tag: 'Night Bugs', icon: '⛺' },
+          { name: 'Lakeheart Islet', tag: 'Freshwater Fish', icon: '🏞️' },
+          { name: 'Seaside Islet', tag: 'Shore Critters', icon: '🐚' },
+          { name: 'Autumnbreeze Islet', tag: 'Foraging', icon: '🍁' },
+          { name: 'Twin Beach Islet', tag: 'Saltwater Fish', icon: '🏖️' },
+          { name: 'Garden Islet', tag: 'Wild Flowers', icon: '🌺' },
+          { name: 'Waterwheel Islet', tag: 'River Fish', icon: '🎡' },
+          { name: 'Cabin Islet', tag: 'Timber & Supplies', icon: '🏡' },
+          { name: 'Reef Islet', tag: 'Intertidal Zone', icon: '🪸' }
+        ]
+      },
+      {
+        id: 'taffeh-t31',
+        code: 'T31',
+        name: 'Taffeh Zone T31',
+        badgeColor: 'bg-amber-500 text-white',
+        borderColor: 'border-amber-400',
+        description: 'Sun-drenched orchards, desert cacti, glowing caves, and bustling night markets.',
+        encounters: [
+          { neighbor: 'Msafiri', emoji: '🐱', islet: 'Treelodge Islet', note: 'First Encounter (if home is not Taffeh)' },
+          { neighbor: 'Harpeno', emoji: '🐺', islet: 'Patrol Crossing Islet', note: 'First Encounter' },
+          { neighbor: 'Tika', emoji: '🐑', islet: 'Fruit-Laden Islet', note: 'First Encounter' }
+        ],
+        islets: [
+          { name: 'Orevale Islet', tag: 'Ores & Stone', icon: '⛏️' },
+          { name: 'Nightshore Islet', tag: 'Nocturnal Shore', icon: '🌙' },
+          { name: 'Orchard Islet', tag: 'Tree Fruits', icon: '🍊' },
+          { name: 'Harborside Islet', tag: 'Coastal Catch', icon: '⚓' },
+          { name: 'Fence Islet', tag: 'Pasture & Bugs', icon: '🪵' },
+          { name: 'Cascade Islet', tag: 'Waterfall Fish', icon: '💦' },
+          { name: 'Cactus Islet', tag: 'Desert Flora', icon: '🌵' },
+          { name: 'Night Market Islet', tag: 'Rare Finds', icon: '🏮' },
+          { name: 'Blue Cave Islet', tag: 'Cave Minerals', icon: '💎' },
+          { name: 'Evenbuzz Islet', tag: 'Rare Beetles', icon: '🪲' },
+          { name: 'Claypot Islet', tag: 'Clay & Relics', icon: '🏺' },
+          { name: 'Little Jar Islet', tag: 'Foraging', icon: '🫙' }
+        ]
+      },
+      {
+        id: 'hexia-h84',
+        code: 'H84',
+        name: 'Season of Snowfall · Hexia Zone H84',
+        badgeColor: 'bg-sky-500 text-white',
+        borderColor: 'border-sky-400',
+        description: 'Frost-dusted pines, icy springs, mineral mazes, and winter lobster coves.',
+        encounters: [
+          { neighbor: 'Medowlyn', emoji: '🧸', islet: 'Cloudslumber Islet', note: 'First Encounter' },
+          { neighbor: 'Rebella', emoji: '💎', islet: 'Mineral Maze Islet', note: 'First Encounter' },
+          { neighbor: 'Heyu', emoji: '🍵', islet: 'Home of Yesteryear Islet', note: 'First Encounter' }
+        ],
+        islets: [
+          { name: 'Snowmine Islet', tag: 'Winter Ores', icon: '❄️' },
+          { name: 'Snowberry Islet', tag: 'Winter Berries', icon: '🍒' },
+          { name: 'Snowspring Islet', tag: 'Hot Spring Fish', icon: '♨️' },
+          { name: 'Islet of Paths', tag: 'Scenic Trails', icon: '🛤️' },
+          { name: 'Countryside Islet', tag: 'Farmland & Bugs', icon: '🌾' },
+          { name: 'Little Pond Islet', tag: 'Pond Fish', icon: '🦆' },
+          { name: 'Pinespring Islet', tag: 'Pinewood', icon: '🌲' },
+          { name: 'Beach Islet', tag: 'Winter Shore', icon: '🌊' },
+          { name: 'Snowtide Islet', tag: 'Tidal Critters', icon: '🧊' },
+          { name: 'Snowy Boardwalk Islet', tag: 'Pier Fishing', icon: '🌉' },
+          { name: 'Snowfield Islet', tag: 'Snowballs & Flora', icon: '⛄' },
+          { name: 'Lobster Islet', tag: 'High-Value Lobsters', icon: '🦞' }
+        ]
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 5. BEST THINGS TO SELL FOR DOUGH DATA
+    // ---------------------------------------------------------
+    const DOUGH_SELL_GUIDE_DATA = [
+      {
+        tier: 'S-Tier · Highest Priority',
+        badgeColor: 'bg-starlight/40 text-amber-950',
+        icon: '👑',
+        title: "Glenn's Daily Hot Items",
+        priceTag: 'Up to 1.5×–2× Bonus',
+        desc: "Check Glenn's Goods every day after the 6:00 AM reset for featured top-price requests. Crafting or batch-cooking the requested item yields the highest Dough return per stamina."
+      },
+      {
+        tier: 'S-Tier · Shore & Starsea',
+        badgeColor: 'bg-rose-100 text-rose-950',
+        icon: '🦞',
+        title: 'Ornate Rock Lobsters & Rare Catches',
+        priceTag: '~277 Dough each',
+        desc: 'Ornate Rock Lobsters (Intertidal Zone / Lobster Islet) sell for ~277 Dough each, and True Lobsters / Pea Pebble Crabs sell for ~60 Dough. Always donate your first one to Mors first!'
+      },
+      {
+        tier: 'A-Tier · Farming',
+        badgeColor: 'bg-emerald-100 text-emerald-950',
+        icon: '🍅',
+        title: 'Plump, Strange & Dreamcrown Crops',
+        priceTag: 'High Margin · Zero Stamina',
+        desc: 'Mutated crops carry significantly higher base value than normal harvests and serve no secret purpose sitting in storage. Sell surplus mutated crops directly or cook them into high-tier dishes.'
+      },
+      {
+        tier: 'A-Tier · Kitchen Mastery',
+        badgeColor: 'bg-orange-100 text-orange-950',
+        icon: '🍲',
+        title: 'Proficient (Lv. 4) Batch Dishes',
+        priceTag: '+10% Mastery Bonus',
+        desc: 'Cooking a recipe 10 times unlocks Proficient rank, enabling Batch Cooking and a permanent +10% sell price boost—turning basic wheat, fruit, and fish into reliable Dough profit.'
+      },
+      {
+        tier: 'B-Tier · Daily Loop',
+        badgeColor: 'bg-sky/25 text-sky-950',
+        icon: '🐟',
+        title: 'Duplicate Fish, Bugs & Seashells',
+        priceTag: '15–60 Dough each',
+        desc: 'Use your daily 25-catch caps on river/ocean fish (Calico Koi 35, Bluegill 36, Rice Fish 38, Loaches 39 Dough) and sell every duplicate after Omni-Gallery donation.'
+      },
+      {
+        tier: '⚠️ Do Not Sell!',
+        badgeColor: 'bg-purple-100 text-purple-950',
+        icon: '🛑',
+        title: 'Keep These Before Cashing Out',
+        priceTag: 'Save for Progression',
+        desc: 'Hold onto: (1) Your first un-donated Omni-Gallery species, (2) Rare hybrid flower "Plants" (roots), (3) Goldflux Ore / Flamewood for crafting, and (4) Neighbor birthday gifts.'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 6. COOKING RECIPES & FOOD BUFFS DATA
+    // ---------------------------------------------------------
+    const COOKING_RECIPES_DATA = [
+      {
+        name: 'Bamboo Apple Slushie',
+        icon: '🥤',
+        buffType: 'Power Spread',
+        buffBadge: 'bg-sky/25 text-sky-950',
+        stamina: '+35 Strength',
+        ingredients: 'Apple ×1 + Bamboo Shoot ×1 + Ice',
+        effect: 'Expands watering can coverage to water multiple tiles at once. Also Yunguo’s favorite gift!'
+      },
+      {
+        name: 'BBQ Meatshrooms',
+        icon: '🍢',
+        buffType: 'Mighty Strike',
+        buffBadge: 'bg-amber-100 text-amber-950',
+        stamina: '+45 Strength',
+        ingredients: 'Mushroom ×2 + Seasoning',
+        effect: 'Fells trees and breaks ore nodes in a single strike! Also Rebella’s favorite gift.'
+      },
+      {
+        name: "Granny's Veggie Fried Rice",
+        icon: '🍲',
+        buffType: 'Quick Tilling',
+        buffBadge: 'bg-emerald-100 text-emerald-950',
+        stamina: '+50 Strength',
+        ingredients: 'Rice ×1 + Carrot ×1 + Tomato ×1',
+        effect: 'Boosts hoe tilling and planting speed across crop plots. Yunguo’s #1 dish!'
+      },
+      {
+        name: 'Carapulcra Stew',
+        icon: '🥘',
+        buffType: 'Mighty Strike',
+        buffBadge: 'bg-amber-100 text-amber-950',
+        stamina: '+55 Strength',
+        ingredients: 'Potato ×2 + Meat ×1 + Spice',
+        effect: 'High Strength recovery + single-hit woodcutting/mining buff. Harpeno’s favorite!'
+      },
+      {
+        name: 'Tidal Wave Yogurt',
+        icon: '🍨',
+        buffType: "Angler's Strength",
+        buffBadge: 'bg-cyan-100 text-cyan-950',
+        stamina: '+30 Strength',
+        ingredients: 'Milk ×1 + Sea Berry / Fruit ×1',
+        effect: 'Reduces fishing reel tension and saves stamina while catching rare fish. Nerina’s favorite!'
+      },
+      {
+        name: 'Cloudlet Cookies',
+        icon: '🍪',
+        buffType: 'Lightfoot',
+        buffBadge: 'bg-purple-100 text-purple-950',
+        stamina: '+25 Strength',
+        ingredients: 'Wheat ×2 + Sugar ×1 + Butter ×1',
+        effect: 'Increases sprint speed while exploring Starsea islets. Medowlyn’s favorite snack!'
+      },
+      {
+        name: 'Kabuto Rice Bun',
+        icon: '🍙',
+        buffType: 'Lightfoot',
+        buffBadge: 'bg-purple-100 text-purple-950',
+        stamina: '+30 Strength',
+        ingredients: 'Rice ×2 + Kelp / Nori ×1',
+        effect: 'Boosts movement speed when chasing fast beetles and butterflies. Isaki’s favorite!'
+      },
+      {
+        name: 'Di San Xian',
+        icon: '🥘',
+        buffType: 'Power Spread',
+        buffBadge: 'bg-sky/25 text-sky-950',
+        stamina: '+40 Strength',
+        ingredients: 'Potato ×1 + Eggplant ×1 + Bell Pepper ×1',
+        effect: 'Expands watering coverage across nearby farm tiles. Heyu’s favorite dish!'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. FLOWER BREEDING TREES DATA (ALL 14 SPECIES)
+    // ---------------------------------------------------------
+    const FLOWER_BREEDING_DATA = [
+      {
+        species: 'Lily',
+        icon: '🪷',
+        recipes: [
+          { p1: 'Teal', c1: '#4FD1C5', p2: 'Teal', c2: '#4FD1C5', result: 'Mauve', resColor: '#B794F4', tier: 'Tier 1' },
+          { p1: 'Yellow', c1: '#F6E05E', p2: 'White', c2: '#F7FAFC', result: 'Golden Yellow', resColor: '#F6AD55', tier: 'Tier 1' },
+          { p1: 'Mauve', c1: '#B794F4', p2: 'Mauve', c2: '#B794F4', result: 'Black Velvet', resColor: '#702459', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'King Protea',
+        icon: '🌺',
+        recipes: [
+          { p1: 'Red', c1: '#F56565', p2: 'Red', c2: '#F56565', result: 'Russet', resColor: '#FC8181', tier: 'Tier 1' },
+          { p1: 'White', c1: '#F7FAFC', p2: 'Purple', c2: '#D6BCFA', result: 'Blush', resColor: '#FED7D7', tier: 'Tier 1' },
+          { p1: 'Russet', c1: '#FC8181', p2: 'Russet', c2: '#FC8181', result: 'Sunset', resColor: '#ED8936', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Bellflower',
+        icon: '🔔',
+        recipes: [
+          { p1: 'White', c1: '#F7FAFC', p2: 'White', c2: '#F7FAFC', result: 'Coral', resColor: '#FBD38D', tier: 'Tier 1' },
+          { p1: 'Yellow', c1: '#F6E05E', p2: 'Teal', c2: '#4FD1C5', result: 'Sky Blue', resColor: '#90CDF4', tier: 'Tier 1' },
+          { p1: 'Yellow', c1: '#F6E05E', p2: 'Coral', c2: '#FBD38D', result: 'Rose Pink', resColor: '#F687B3', tier: 'Tier 2' },
+          { p1: 'Rose Pink', c1: '#F687B3', p2: 'Rose Pink', c2: '#F687B3', result: 'Starlace', resColor: '#805AD5', tier: 'Rare' },
+          { p1: 'Rose Pink', c1: '#F687B3', p2: 'Sky Blue', c2: '#90CDF4', result: 'Starlace', resColor: '#805AD5', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Amaryllis',
+        icon: '🌷',
+        recipes: [
+          { p1: 'Orange', c1: '#ED8936', p2: 'Orange', c2: '#ED8936', result: 'Canary', resColor: '#ECC94B', tier: 'Tier 1' },
+          { p1: 'White', c1: '#F7FAFC', p2: 'Red', c2: '#F56565', result: 'Blush', resColor: '#FBB6CE', tier: 'Tier 1' },
+          { p1: 'Canary', c1: '#ECC94B', p2: 'Canary', c2: '#ECC94B', result: 'Lime', resColor: '#9AE6B4', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Sunflower',
+        icon: '🌻',
+        recipes: [
+          { p1: 'Yellow', c1: '#F6E05E', p2: 'Red', c2: '#F56565', result: 'Tangerine', resColor: '#DD6B20', tier: 'Tier 1' },
+          { p1: 'Green', c1: '#68D391', p2: 'Green', c2: '#68D391', result: 'Cream', resColor: '#FEFCBF', tier: 'Tier 1' },
+          { p1: 'Tangerine', c1: '#DD6B20', p2: 'Cream', c2: '#FEFCBF', result: 'Pastel Pink', resColor: '#FED7E2', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Daisy',
+        icon: '🌼',
+        recipes: [
+          { p1: 'White', c1: '#F7FAFC', p2: 'Yellow', c2: '#F6E05E', result: 'Pastel Pink', resColor: '#FED7E2', tier: 'Tier 1' },
+          { p1: 'Teal', c1: '#4FD1C5', p2: 'Teal', c2: '#4FD1C5', result: 'Lime', resColor: '#9AE6B4', tier: 'Tier 1' },
+          { p1: 'Pastel Pink', c1: '#FED7E2', p2: 'Lime', c2: '#9AE6B4', result: 'Violet', resColor: '#9F7AEA', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Mooncycle Rose',
+        icon: '🌹',
+        recipes: [
+          { p1: 'Blue', c1: '#63B3ED', p2: 'Pink', c2: '#F687B3', result: 'Mauve', resColor: '#B794F4', tier: 'Tier 1' },
+          { p1: 'Teal', c1: '#4FD1C5', p2: 'Teal', c2: '#4FD1C5', result: 'Cream', resColor: '#FBD38D', tier: 'Tier 1' },
+          { p1: 'Mauve', c1: '#B794F4', p2: 'Mauve', c2: '#B794F4', result: 'Black Velvet', resColor: '#702459', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Dwarf Dahlia',
+        icon: '🏵️',
+        recipes: [
+          { p1: 'Yellow', c1: '#F6E05E', p2: 'Orange', c2: '#ED8936', result: 'Pastel Pink', resColor: '#FBB6CE', tier: 'Tier 1' },
+          { p1: 'Yellow', c1: '#F6E05E', p2: 'Teal', c2: '#4FD1C5', result: 'Cream', resColor: '#FEFCBF', tier: 'Tier 1' },
+          { p1: 'Pastel Pink', c1: '#FBB6CE', p2: 'Pastel Pink', c2: '#FBB6CE', result: 'Amethyst', resColor: '#805AD5', tier: 'Rare' },
+          { p1: 'Cream', c1: '#FEFCBF', p2: 'Pastel Pink', c2: '#FBB6CE', result: 'Blush', resColor: '#FED7E2', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Purple Stock',
+        icon: '🪻',
+        recipes: [
+          { p1: 'Purple', c1: '#9F7AEA', p2: 'Pink', c2: '#F687B3', result: 'Fuchsia', resColor: '#D53F8C', tier: 'Tier 1' },
+          { p1: 'Pink', c1: '#F687B3', p2: 'Teal', c2: '#4FD1C5', result: 'Primrose', resColor: '#F6E05E', tier: 'Tier 1' },
+          { p1: 'Purple', c1: '#9F7AEA', p2: 'Fuchsia', c2: '#D53F8C', result: 'Twilight', resColor: '#B794F4', tier: 'Tier 2' },
+          { p1: 'Twilight', c1: '#B794F4', p2: 'Twilight', c2: '#B794F4', result: 'Dusty', resColor: '#6B46C1', tier: 'Rare' },
+          { p1: 'Twilight', c1: '#B794F4', p2: 'Primrose', c2: '#F6E05E', result: 'Nightstar', resColor: '#2B6CB0', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Canna',
+        icon: '🍁',
+        recipes: [
+          { p1: 'Red', c1: '#F56565', p2: 'Orange', c2: '#ED8936', result: 'Blush', resColor: '#FBB6CE', tier: 'Tier 1' },
+          { p1: 'Yellow', c1: '#F6E05E', p2: 'Yellow', c2: '#F6E05E', result: 'Saffron', resColor: '#F6AD55', tier: 'Tier 1' },
+          { p1: 'Saffron', c1: '#F6AD55', p2: 'Saffron', c2: '#F6AD55', result: 'Jade Gold', resColor: '#FAF089', tier: 'Tier 2' },
+          { p1: 'Blush', c1: '#FBB6CE', p2: 'Jade Gold', c2: '#FAF089', result: 'Champagne', resColor: '#FBD38D', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Moss Rose',
+        icon: '🌸',
+        recipes: [
+          { p1: 'White', c1: '#F7FAFC', p2: 'Purple', c2: '#9F7AEA', result: 'Fuchsia', resColor: '#ED64A6', tier: 'Tier 1' },
+          { p1: 'Yellow', c1: '#F6E05E', p2: 'Blush', c2: '#FED7E2', result: 'Amberglow', resColor: '#ED8936', tier: 'Tier 1' },
+          { p1: 'Yellow', c1: '#F6E05E', p2: 'Purple', c2: '#9F7AEA', result: 'Tangerine', resColor: '#F6AD55', tier: 'Tier 1' },
+          { p1: 'White', c1: '#F7FAFC', p2: 'Fuchsia', c2: '#ED64A6', result: 'Blush', resColor: '#FED7E2', tier: 'Tier 2' },
+          { p1: 'Blush', c1: '#FED7E2', p2: 'Blush', c2: '#FED7E2', result: 'Alpenglow', resColor: '#F687B3', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Agapanthus',
+        icon: '💠',
+        recipes: [
+          { p1: 'White', c1: '#F7FAFC', p2: 'Blue', c2: '#63B3ED', result: 'Blue Ice', resColor: '#90CDF4', tier: 'Tier 1' },
+          { p1: 'White', c1: '#F7FAFC', p2: 'Purple', c2: '#9F7AEA', result: 'Blush', resColor: '#FBB6CE', tier: 'Tier 1' },
+          { p1: 'Blue Ice', c1: '#90CDF4', p2: 'White', c2: '#F7FAFC', result: 'Baby Blue', resColor: '#BEE3F8', tier: 'Rare' },
+          { p1: 'Blush', c1: '#FBB6CE', p2: 'Purple', c2: '#9F7AEA', result: 'Black Velvet', resColor: '#6B46C1', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Winter Adonis',
+        icon: '❄️',
+        recipes: [
+          { p1: 'White', c1: '#F7FAFC', p2: 'Orange', c2: '#ED8936', result: 'Cream', resColor: '#F6E05E', tier: 'Tier 1' },
+          { p1: 'White', c1: '#F7FAFC', p2: 'Red', c2: '#F56565', result: 'Blush', resColor: '#F687B3', tier: 'Tier 1' },
+          { p1: 'White', c1: '#F7FAFC', p2: 'Cream', c2: '#F6E05E', result: 'Sky Blue', resColor: '#63B3ED', tier: 'Tier 2' },
+          { p1: 'White', c1: '#F7FAFC', p2: 'Sky Blue', c2: '#63B3ED', result: 'Frostwhite', resColor: '#EBF8FF', tier: 'Rare' }
+        ]
+      },
+      {
+        species: 'Petunia',
+        icon: '🌱',
+        note: 'Petunia has 3 bred colors: Lavender, Dawn, and Sky Blue. Exact parent combinations are still being researched by the community!',
+        recipes: [
+          { p1: '???', c1: '#CBD5E0', p2: '???', c2: '#CBD5E0', result: 'Lavender', resColor: '#D6BCFA', tier: 'Mystery' },
+          { p1: '???', c1: '#CBD5E0', p2: '???', c2: '#CBD5E0', result: 'Dawn', resColor: '#FBB6CE', tier: 'Mystery' },
+          { p1: '???', c1: '#CBD5E0', p2: '???', c2: '#CBD5E0', result: 'Sky Blue', resColor: '#90CDF4', tier: 'Mystery' }
+        ]
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. STATE & PHILIPPINE TIME (UTC+8) 6:00 AM AUTO-RESET
+    // ---------------------------------------------------------
+    const STORAGE_KEY = 'petit_planet_companion_v2';
+
+    let dailyState = loadDailyState();
+    let searchQuery = '';
+    let selectedFlowerSpecies = 'ALL';
+
+    function getCurrentPhCycleId() {
+      const now = new Date();
+      const phNowMs = now.getTime() + 8 * 60 * 60 * 1000;
+      const shiftedMs = phNowMs - 6 * 60 * 60 * 1000;
+      const shiftedDate = new Date(shiftedMs);
+      const y = shiftedDate.getUTCFullYear();
+      const m = String(shiftedDate.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(shiftedDate.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMsUntilNextPh6AM() {
+      const now = new Date();
+      const phNowMs = now.getTime() + 8 * 60 * 60 * 1000;
+      const phDate = new Date(phNowMs);
+      const targetPhMs = Date.UTC(
+        phDate.getUTCFullYear(),
+        phDate.getUTCMonth(),
+        phDate.getUTCDate(),
+        6, 0, 0, 0
+      );
+      let nextResetPhMs = targetPhMs;
+      if (phNowMs >= targetPhMs) {
+        nextResetPhMs += 24 * 60 * 60 * 1000;
+      }
+      return nextResetPhMs - phNowMs;
+    }
+
+    function resetDailyTasksKeepStructure(categories) {
+      return categories.map(cat => ({
+        ...cat,
+        tasks: cat.tasks.map(t => ({
+          ...t,
+          done: false,
+          count: t.hasCounter ? 0 : undefined
+        }))
+      }));
+    }
+
+    function loadDailyState() {
+      const currentCycle = getCurrentPhCycleId();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.categories)) {
+            if (parsed.cycleId !== currentCycle) {
+              const fresh = {
+                cycleId: currentCycle,
+                categories: resetDailyTasksKeepStructure(parsed.categories)
+              };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+              return fresh;
+            }
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('Could not read saved state, using defaults.', e);
+      }
+      const initial = {
+        cycleId: currentCycle,
+        categories: JSON.parse(JSON.stringify(DEFAULT_DAILY_CATEGORIES))
+      };
+      saveDailyState(initial);
+      return initial;
+    }
+
+    function saveDailyState(stateObj = dailyState) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (e) {
+        console.warn('Could not save state.', e);
+      }
+    }
+
+    function startPhResetTimer() {
+      const countdownEl = document.getElementById('phResetCountdown');
+      function tick() {
+        const currentCycle = getCurrentPhCycleId();
+        if (dailyState.cycleId !== currentCycle) {
+          dailyState.cycleId = currentCycle;
+          dailyState.categories = resetDailyTasksKeepStructure(dailyState.categories);
+          saveDailyState();
+          renderDailies();
+          showToast('6:00 AM PH Time! Daily checklist automatically reset.', '🌅');
+        }
+
+        const remainingMs = Math.max(0, getMsUntilNextPh6AM());
+        const totalSec = Math.floor(remainingMs / 1000);
+        const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const secs = String(totalSec % 60).padStart(2, '0');
+        if (countdownEl) {
+          countdownEl.textContent = `${hrs}:${mins}:${secs}`;
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // ---------------------------------------------------------
+    // 10. TOAST HELPER
+    // ---------------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2800);
+    }
+
+    // ---------------------------------------------------------
+    // 11. TAB SWITCHING & GLOBAL SEARCH
+    // ---------------------------------------------------------
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSection = document.getElementById(`tab-${tabName}`);
+      if (activeSection) activeSection.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'tab-btn flex items-center gap-2 px-4 py-2 rounded-full font-display font-semibold text-sm bg-cocoa text-cream shadow-pill';
+        } else {
+          btn.className = 'tab-btn flex items-center gap-2 px-4 py-2 rounded-full font-display font-semibold text-sm bg-white text-cocoa border-2 border-clay hover:border-cocoa/40';
+        }
+      });
+    }
+
+    function applyGlobalSearch() {
+      const q = searchQuery.toLowerCase().trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (q.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      renderDailies();
+      renderFlowers();
+    }
+
+    // ---------------------------------------------------------
+    // 12. RENDER DAILY CHECKLIST
+    // ---------------------------------------------------------
+    function renderDailies() {
+      const grid = document.getElementById('dailyCategoriesGrid');
+      grid.innerHTML = '';
+
+      let totalTasks = 0;
+      let completedTasks = 0;
+
+      dailyState.categories.forEach(cat => {
+        cat.tasks.forEach(t => {
+          totalTasks++;
+          if (t.done) completedTasks++;
+        });
+      });
+
+      const pct = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+      document.getElementById('dailyProgressText').textContent = `${completedTasks} / ${totalTasks} (${pct}%)`;
+      document.getElementById('dailyProgressBar').style.width = `${pct}%`;
+
+      const q = searchQuery.toLowerCase().trim();
+
+      dailyState.categories.forEach(cat => {
+        const filteredTasks = q
+          ? cat.tasks.filter(t => t.label.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q))
+          : cat.tasks;
+
+        if (filteredTasks.length === 0) return;
+
+        const catDoneCount = cat.tasks.filter(t => t.done).length;
+        const card = document.createElement('div');
+        card.className = 'cozy-card bg-white rounded-3xl p-5 border-2 border-clay shadow-cozy flex flex-col justify-between space-y-4';
+
+        let tasksHtml = filteredTasks.map(task => {
+          const checkedClass = task.done ? 'line-through text-earth/60' : 'text-cocoa';
+          const boxStyle = task.done
+            ? 'bg-sage border-sage text-white'
+            : 'bg-parchment border-clay text-transparent hover:border-sage';
+
+          let counterHtml = '';
+          if (task.hasCounter) {
+            const cPct = Math.min(100, Math.round((task.count / Math.max(1, task.cap)) * 100));
+            counterHtml = `
+              <div class="mt-2 ml-8 bg-parchment/90 rounded-2xl p-2.5 border border-clay space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      onclick="adjustTaskCounter('${cat.id}', '${task.id}', -1)"
+                      class="w-7 h-7 rounded-xl bg-white hover:bg-clay border border-clay font-extrabold text-cocoa flex items-center justify-center active:scale-95"
+                      title="Decrease count"
+                    >-</button>
+                    <span class="px-2 text-xs font-extrabold text-cocoa min-w-[2.2rem] text-center">${task.count}</span>
+                    <button
+                      onclick="adjustTaskCounter('${cat.id}', '${task.id}', 1)"
+                      class="w-7 h-7 rounded-xl bg-sage hover:bg-moss text-white font-extrabold flex items-center justify-center active:scale-95"
+                      title="Increase count"
+                    >+</button>
+                    <button
+                      onclick="maxTaskCounter('${cat.id}', '${task.id}')"
+                      class="px-2 py-1 rounded-lg bg-starlight/40 hover:bg-starlight/70 text-[10px] font-extrabold text-amber-950"
+                      title="Fill to daily cap"
+                    >Max</button>
+                  </div>
+
+                  <div class="flex items-center gap-1 text-xs font-bold text-earth">
+                    <span>Cap:</span>
+                    <input
+                      type="number"
+                      min="1"
+                      max="999"
+                      value="${task.cap}"
+                      onchange="updateTaskCap('${cat.id}', '${task.id}', this.value)"
+                      class="w-12 px-1.5 py-0.5 rounded-lg bg-white border border-clay text-center font-extrabold text-cocoa focus:outline-none focus:border-sage"
+                      title="Click to edit daily limit"
+                    />
+                  </div>
+                </div>
+                <div class="w-full h-1.5 bg-clay rounded-full overflow-hidden">
+                  <div class="h-full bg-sky rounded-full transition-all duration-200" style="width: ${cPct}%"></div>
+                </div>
+              </div>
+            `;
+          }
+
+          const deleteBtn = task.isCustom
+            ? `<button onclick="deleteCustomTask('${cat.id}', '${task.id}')" class="text-earth/50 hover:text-rose-600 p-1" title="Delete custom task"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`
+            : '';
+
+          return `
+            <div class="py-1.5 border-b border-clay/50 last:border-none">
+              <div class="flex items-start justify-between gap-2">
+                <button
+                  onclick="toggleDailyTask('${cat.id}', '${task.id}')"
+                  class="flex items-start gap-3 text-left flex-1 group"
+                >
+                  <span class="mt-0.5 w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${boxStyle}">
+                    <svg class="w-3.5 h-3.5 stroke-[3]" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <span class="text-sm font-bold leading-snug transition-colors ${checkedClass}">${task.label}</span>
+                </button>
+                ${deleteBtn}
+              </div>
+              ${counterHtml}
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-3 mb-2 border-b-2 border-clay">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-2xl ${cat.accent} flex items-center justify-center text-lg">${cat.icon}</span>
+                <h3 class="font-display text-lg font-bold text-cocoa leading-tight">${cat.title}</h3>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-parchment text-xs font-extrabold text-earth">${catDoneCount}/${cat.tasks.length}</span>
+            </div>
+            <div class="space-y-1">
+              ${tasksHtml}
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------
+    // 13. RENDER ACTIVE CODES
+    // ---------------------------------------------------------
+    function renderCodes() {
+      const grid = document.getElementById('codesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = CODES_DATA.filter(c =>
+        !q || c.code.toLowerCase().includes(q) || c.rewards.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q)
+      );
+
+      filtered.forEach(item => {
+        const isClaimed = !!claimedCodes[item.code];
+        const card = document.createElement('div');
+        card.className = `cozy-card rounded-3xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 ${
+          isClaimed ? 'bg-parchment/70 border-clay opacity-75' : 'bg-white border-starlight/70 shadow-cozy'
+        }`;
+
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-starlight/35 text-amber-950 text-xs font-extrabold">${item.tag}</span>
+              <button
+                onclick="toggleCodeClaimed('${item.code}')"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full ${
+                  isClaimed ? 'bg-sage text-white' : 'bg-parchment text-earth hover:text-cocoa'
+                }"
+              >
+                <span>${isClaimed ? '✓ Claimed' : 'Mark Claimed'}</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-cream px-3.5 py-2.5 rounded-2xl border-2 border-clay">
+              <code class="font-mono font-extrabold text-base text-cocoa tracking-wider select-all">${item.code}</code>
+              <button
+                onclick="copyGiftCode('${item.code}')"
+                class="px-3 py-1.5 rounded-xl bg-cocoa hover:bg-earth text-cream font-display font-semibold text-xs flex items-center gap-1 active:scale-95 transition-transform"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+              </button>
+            </div>
+
+            <p class="text-xs sm:text-sm font-bold text-cocoa leading-snug">🎁 ${item.rewards}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------
+    // 18. RENDER FLOWER BREEDING TREES & HAIR DYE LAB
+    // ---------------------------------------------------------
+    function renderFlowers() {
+      const pillsContainer = document.getElementById('flowerFilterPills');
+      const grid = document.getElementById('flowersGrid');
+
+      const allPillActive = selectedFlowerSpecies === 'ALL'
+        ? 'bg-cocoa text-cream shadow-pill'
+        : 'bg-parchment hover:bg-clay text-cocoa';
+
+      let pillsHtml = `
+        <button onclick="selectFlowerSpecies('ALL')" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all ${allPillActive}">
+          🌈 All Flowers (14)
+        </button>
+      `;
+
+      FLOWER_BREEDING_DATA.forEach(f => {
+        const isActive = selectedFlowerSpecies === f.species;
+        const btnStyle = isActive
+          ? 'bg-cocoa text-cream shadow-pill'
+          : 'bg-parchment hover:bg-clay text-cocoa';
+        pillsHtml += `
+          <button onclick="selectFlowerSpecies('${f.species}')" class="px-3 py-1.5 rounded-full text-xs font-extrabold transition-all flex items-center gap-1 ${btnStyle}">
+            <span>${f.icon}</span>
+            <span>${f.species}</span>
+          </button>
+        `;
+      });
+      pillsContainer.innerHTML = pillsHtml;
+
+      grid.innerHTML = '';
+      const q = searchQuery.toLowerCase().trim();
+
+      const filteredSpecies = FLOWER_BREEDING_DATA.filter(f => {
+        if (selectedFlowerSpecies !== 'ALL' && f.species !== selectedFlowerSpecies) return false;
+        if (!q) return true;
+        const matchSpecies = f.species.toLowerCase().includes(q);
+        const matchRecipe = f.recipes.some(r =>
+          r.p1.toLowerCase().includes(q) ||
+          r.p2.toLowerCase().includes(q) ||
+          r.result.toLowerCase().includes(q)
+        );
+        return matchSpecies || matchRecipe;
+      });
+
+      if (filteredSpecies.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-8 border-2 border-clay text-center">
+            <span class="text-3xl block mb-2">🌷</span>
+            <p class="font-display font-bold text-lg text-cocoa">No flower recipe matches "${searchQuery}"</p>
+            <p class="text-sm font-semibold text-earth">Try searching for a flower name like "Lily" or a hybrid color like "Black Velvet" or "Starlace".</p>
+          </div>
+        `;
+        return;
+      }
+
+      filteredSpecies.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'cozy-card bg-white rounded-3xl border-2 border-clay shadow-cozy overflow-hidden flex flex-col';
+
+        const recipesHtml = f.recipes.map(r => {
+          const tierStyle = r.tier === 'Rare'
+            ? 'bg-starlight/40 text-amber-950 border-starlight'
+            : r.tier === 'Tier 2'
+              ? 'bg-lavender/30 text-purple-950 border-lavender/50'
+              : r.tier === 'Mystery'
+                ? 'bg-clay/60 text-earth border-clay'
+                : 'bg-sky/25 text-sky-950 border-sky/40';
+
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-2xl bg-cream border border-clay">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-clay text-xs font-extrabold text-cocoa">
+                  <span class="w-3 h-3 rounded-full border border-black/15 shrink-0" style="background-color: ${r.c1}"></span>
+                  ${r.p1}
+                </span>
+                <span class="text-xs font-black text-earth">+</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-clay text-xs font-extrabold text-cocoa">
+                  <span class="w-3 h-3 rounded-full border border-black/15 shrink-0" style="background-color: ${r.c2}"></span>
+                  ${r.p2}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2 ml-auto">
+                <span class="text-xs font-black text-earth">➔</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border font-extrabold text-xs ${tierStyle}">
+                  <span class="w-3 h-3 rounded-full border border-black/20 shrink-0" style="background-color: ${r.resColor}"></span>
+                  ${r.result}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const noteHtml = f.note
+          ? `<p class="text-xs font-bold text-earth bg-parchment p-3 rounded-2xl border border-clay mb-2.5">🔎 ${f.note}</p>`
+          : '';
+
+        card.innerHTML = `
+          <div class="bg-cocoa text-cream px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-lg">${f.icon}</span>
+              <h3 class="font-display text-lg font-bold tracking-wide">${f.species} Breeding</h3>
+            </div>
+            <span class="text-xs font-bold text-cream/80">${f.recipes.length} Hybrids</span>
+          </div>
+          <div class="p-4 space-y-2 flex-1">
+            ${noteHtml}
+            ${recipesHtml}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    window.updateHairDyeResult = function() {
+      const a = document.getElementById('dyeFlowerA')?.value || 'White';
+      const b = document.getElementById('dyeFlowerB')?.value || 'Pink';
+      const pair = [a, b].sort().join('+');
+
+      const DYE_MAP = {
+        'Pink+White': { name: 'Sakura Pastel Pink', swatch: 'linear-gradient(135deg, #FCE7F3, #F9A8D4)', hint: 'Soft pastel blush tint unlocked at Nimue’s Spellbound Salon.' },
+        'Blue+White': { name: 'Frostwhite Ice Blue', swatch: 'linear-gradient(135deg, #E0F2FE, #7DD3FC)', hint: 'Cool glacial highlight shade (30 White + 30 Blue flowers).' },
+        'Blue+Purple': { name: 'Twilight Starlace Violet', swatch: 'linear-gradient(135deg, #818CF8, #6D28D9)', hint: 'Deep celestial indigo-purple shade.' },
+        'Orange+Yellow': { name: 'Sunburst Saffron Gold', swatch: 'linear-gradient(135deg, #FDE047, #FB923C)', hint: 'Warm golden-hour honey hair dye.' },
+        'Black+Purple': { name: 'Black Velvet Midnight', swatch: 'linear-gradient(135deg, #4C1D95, #1E1B4B)', hint: 'Ultra-rare dark plum-black dye using Black Velvet petals!' },
+        'Green+Teal': { name: 'Mint Meadow Breeze', swatch: 'linear-gradient(135deg, #6EE7B7, #2DD4BF)', hint: 'Fresh botanical seafoam-green shade.' },
+        'Pink+Red': { name: 'Berry Sunset Crimson', swatch: 'linear-gradient(135deg, #FB7185, #E11D48)', hint: 'Vibrant rose-berry salon dye.' }
+      };
+
+      const COLOR_HEX = {
+        White: '#F8FAFC', Yellow: '#FACC15', Orange: '#FB923C', Red: '#EF4444',
+        Pink: '#F472B6', Teal: '#2DD4BF', Blue: '#3B82F6', Purple: '#A855F7',
+        Green: '#4ADE80', Black: '#311042'
+      };
+
+      const found = DYE_MAP[pair] || {
+        name: a === b ? `Pure ${a} Essence` : `${a} & ${b} Ombré Blend`,
+        swatch: `linear-gradient(135deg, ${COLOR_HEX[a] || '#FDE68A'}, ${COLOR_HEX[b] || '#FBCFE8'})`,
+        hint: `Requires 30 ${a} + 30 ${b} harvested blossoms at Spellbound Salon.`
+      };
+
+      const swatchEl = document.getElementById('dyeSwatchPreview');
+      const nameEl = document.getElementById('dyeResultName');
+      const hintEl = document.getElementById('dyeResultHint');
+      if (swatchEl) swatchEl.style.background = found.swatch;
+      if (nameEl) nameEl.textContent = found.name;
+      if (hintEl) hintEl.textContent = found.hint;
+    };
+
+    // ---------------------------------------------------------
+    // 20. INTERACTIVE ACTIONS
+    // ---------------------------------------------------------
+    window.toggleDailyTask = function(catId, taskId) {
+      const cat = dailyState.categories.find(c => c.id === catId);
+      if (!cat) return;
+      const task = cat.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.done = !task.done;
+      if (task.hasCounter && task.done && task.count < task.cap) {
+        task.count = task.cap;
+      }
+      saveDailyState();
+      renderDailies();
+    };
+
+    window.adjustTaskCounter = function(catId, taskId, delta) {
+      const cat = dailyState.categories.find(c => c.id === catId);
+      if (!cat) return;
+      const task = cat.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.count = Math.max(0, (task.count || 0) + delta);
+      if (task.count >= task.cap) {
+        task.done = true;
+      }
+      saveDailyState();
+      renderDailies();
+    };
+
+    window.maxTaskCounter = function(catId, taskId) {
+      const cat = dailyState.categories.find(c => c.id === catId);
+      if (!cat) return;
+      const task = cat.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.count = task.cap;
+      task.done = true;
+      saveDailyState();
+      renderDailies();
+      showToast(`${task.label} reached ${task.cap}/${task.cap}!`, '🎉');
+    };
+
+    window.updateTaskCap = function(catId, taskId, newCapVal) {
+      const parsed = parseInt(newCapVal, 10);
+      if (isNaN(parsed) || parsed < 1) return;
+      const cat = dailyState.categories.find(c => c.id === catId);
+      if (!cat) return;
+      const task = cat.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.cap = parsed;
+      task.done = task.count >= task.cap;
+      saveDailyState();
+      renderDailies();
+      showToast(`Updated ${task.label} daily cap to ${parsed}`, '✏️');
+    };
+
+    window.deleteCustomTask = function(catId, taskId) {
+      const cat = dailyState.categories.find(c => c.id === catId);
+      if (!cat) return;
+      cat.tasks = cat.tasks.filter(t => t.id !== taskId);
+      saveDailyState();
+      renderDailies();
+      showToast('Custom task removed', '🗑️');
+    };
+
+    window.selectFlowerSpecies = function(speciesName) {
+      selectedFlowerSpecies = speciesName;
+      renderFlowers();
+    };
+
+    // ---------------------------------------------------------
+    // 21. EVENT LISTENERS & INITIALIZATION
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      const searchInput = document.getElementById('globalSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        applyGlobalSearch();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        applyGlobalSearch();
+      });
+
+      document.getElementById('resetDayBtn').addEventListener('click', () => {
+        dailyState.categories = resetDailyTasksKeepStructure(dailyState.categories);
+        saveDailyState();
+        renderDailies();
+        showToast('All daily tasks & counters reset for a new day!', '🌅');
+      });
+
+      const modal = document.getElementById('addTaskModal');
+      const catSelect = document.getElementById('newTaskCategory');
+      const hasCounterCheckbox = document.getElementById('newTaskHasCounter');
+      const capWrapper = document.getElementById('newTaskCapWrapper');
+
+      catSelect.innerHTML = dailyState.categories
+        .map(c => `<option value="${c.id}">${c.icon} ${c.title}</option>`)
+        .join('');
+
+      document.getElementById('openAddTaskModalBtn').addEventListener('click', () => {
+        document.getElementById('newTaskName').value = '';
+        hasCounterCheckbox.checked = false;
+        capWrapper.classList.add('hidden');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.getElementById('newTaskName').focus();
+      });
+
+      const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('closeAddTaskModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelAddTaskBtn').addEventListener('click', closeModal);
+
+      hasCounterCheckbox.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          capWrapper.classList.remove('hidden');
+        } else {
+          capWrapper.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('saveNewTaskBtn').addEventListener('click', () => {
+        const name = document.getElementById('newTaskName').value.trim();
+        const catId = catSelect.value;
+        const hasCounter = hasCounterCheckbox.checked;
+        const cap = Math.max(1, parseInt(document.getElementById('newTaskCap').value, 10) || 25);
+
+        if (!name) {
+          showToast('Please enter a task name first!', '⚠️');
+          return;
+        }
+
+        const targetCat = dailyState.categories.find(c => c.id === catId);
+        if (targetCat) {
+          targetCat.tasks.push({
+            id: `custom-${Date.now()}`,
+            label: name,
+            done: false,
+            isCustom: true,
+            hasCounter,
+            count: hasCounter ? 0 : undefined,
+            cap: hasCounter ? cap : undefined
+          });
+          saveDailyState();
+          renderDailies();
+          closeModal();
+          showToast(`Added "${name}" to your checklist!`, '🌟');
+        }
+      });
+
+      // Initial render & 6:00 AM PH timer start
+      renderDailies();
+      renderFlowers();
+      updateHairDyeResult();
+      startPhResetTimer();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
